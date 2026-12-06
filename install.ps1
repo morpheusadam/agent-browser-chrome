@@ -1,7 +1,14 @@
 # Creates Desktop + Start Menu shortcuts "Agent Browser" with their own icon and AppUserModelID.
 # Optional: -Seelen also adds an icon pack for the Seelen UI dock.
-param([switch]$Seelen)
+#           -Chromium downloads a portable Chromium and uses it instead of Google Chrome.
+param([switch]$Seelen, [switch]$Chromium)
+if ($Chromium) {
+  & "$PSScriptRoot\chromium\get-chromium.ps1"
+  $sp = "$PSScriptRoot\settings.ps1"
+  (Get-Content $sp -Raw) -replace "\`$Browser\s*=\s*'chrome'", "`$Browser    = 'chromium'" | Set-Content $sp -Encoding utf8 -NoNewline
+}
 . "$PSScriptRoot\settings.ps1"
+if (-not (Test-Path $ChromeExe)) { throw "Browser not found: $ChromeExe" }
 Add-Type -Path "$PSScriptRoot\AgentTag.cs"
 New-Item -ItemType Directory -Force $ProfileDir | Out-Null
 # Seed a warm light theme for a brand-new profile (Chrome's own "custom colour" theme; change it later in Customize Chrome)

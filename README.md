@@ -1,4 +1,6 @@
-﻿# Agent Browser for Chrome (Windows)
+﻿<p align="center"><img src="agent-browser.png" width="128" alt="Agent Browser logo"></p>
+
+# Agent Browser for Chrome (Windows)
 
 A separate, always-logged-in Chrome for AI agents (Claude Code, [agent-browser](https://github.com/vercel-labs/agent-browser), Playwright, Puppeteer) that sits next to your personal Chrome without mixing with it.
 
@@ -7,6 +9,21 @@ A separate, always-logged-in Chrome for AI agents (Claude Code, [agent-browser](
 - It gets its own Desktop and Start Menu shortcut, icon and taskbar group, so you can tell it apart from your own Chrome at a glance.
 - Optional proxy per browser (`--proxy-server`).
 - Optional dock icon for [Seelen UI](https://github.com/eythaann/Seelen-UI).
+- Runs on **Google Chrome** or a **portable Chromium** bundled in the release ([chromium/](chromium/)).
+- Comes with the **[agent-browser](https://github.com/vercel-labs/agent-browser) CLI** set up to attach to it, plus Playwright and Puppeteer examples ([agent-browser/](agent-browser/), [examples/](examples/)).
+
+## What's in the box
+
+```
+agent-browser-chrome/
+├─ start.ps1 · install.ps1 · settings.ps1   start / install / configure the browser
+├─ tagger.ps1 · AgentTag.cs                 own taskbar group + icon for its windows
+├─ chromium/                                portable Chromium option (download + notes)
+├─ agent-browser/                           agent-browser CLI install, cheat sheet, AGENTS.md rules
+└─ examples/                                agent-browser, Playwright (JS/Python), Puppeteer
+```
+
+Release [v1.1.0](https://github.com/morpheusadam/agent-browser-chrome/releases/tag/v1.1.0) also carries the scripts as one zip and the Chromium 158 build (`chromium-158.0.8127.108-win64.7z`).
 
 ## Why agents keep getting logged out
 
@@ -29,6 +46,8 @@ Starting Chrome with no automation flags also helps with Cloudflare and Google s
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1          # shortcuts
    powershell -ExecutionPolicy Bypass -File install.ps1 -Seelen  # + Seelen UI dock icon
+   powershell -ExecutionPolicy Bypass -File install.ps1 -Chromium  # use portable Chromium instead of Chrome
+   powershell -ExecutionPolicy Bypass -File agent-browser\install-agent-browser.ps1  # + agent-browser CLI
    ```
 4. Open **Agent Browser** from the Desktop and sign in to your accounts once.
 
@@ -46,6 +65,9 @@ If the agent profile is signed in to Chrome with the **same Google account** as 
 | `start.ps1` | Starts Chrome on the agent profile with CDP; `-Open` opens a new window if it is already running |
 | `tagger.ps1` + `AgentTag.cs` | Small background helper that gives the agent Chrome's windows their own AppUserModelID and icon (own taskbar group). Only one copy runs, and it quits about a minute after Chrome closes |
 | `install.ps1` | Creates the shortcuts, with the same AppUserModelID, and optionally the Seelen UI icon pack |
+| `chromium/` | `get-chromium.ps1` downloads the portable Chromium into `chromium\app`; README compares Chrome and Chromium |
+| `agent-browser/` | Installs the agent-browser CLI with `AGENT_BROWSER_CDP` set, cheat sheet, `AGENTS.md` rules for coding agents |
+| `examples/` | Attach from agent-browser, Playwright (JS + Python) and Puppeteer |
 | `agent-browser.ico/png` | The icon |
 
 ## Default look
