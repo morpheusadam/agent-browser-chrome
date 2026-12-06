@@ -1,4 +1,4 @@
-# Agent Browser for Chrome (Windows)
+﻿# Agent Browser for Chrome (Windows)
 
 A separate, always-logged-in Chrome for AI agents (Claude Code, [agent-browser](https://github.com/vercel-labs/agent-browser), Playwright, Puppeteer) that sits next to your personal Chrome without mixing with it.
 
@@ -47,7 +47,6 @@ If the agent profile is signed in to Chrome with the **same Google account** as 
 | `tagger.ps1` + `AgentTag.cs` | Small background helper that gives the agent Chrome's windows their own AppUserModelID and icon (own taskbar group). Only one copy runs, and it quits about a minute after Chrome closes |
 | `install.ps1` | Creates the shortcuts, with the same AppUserModelID, and optionally the Seelen UI icon pack |
 | `agent-browser.ico/png` | The icon |
-| `make-icon.py` | Redraws the icon (needs Python + Pillow) if you want other colours |
 
 ## Default look
 
