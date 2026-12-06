@@ -47,6 +47,11 @@ If the agent profile is signed in to Chrome with the **same Google account** as 
 | `tagger.ps1` + `AgentTag.cs` | Small background helper that gives the agent Chrome's windows their own AppUserModelID and icon (own taskbar group). Only one copy runs, and it quits about a minute after Chrome closes |
 | `install.ps1` | Creates the shortcuts, with the same AppUserModelID, and optionally the Seelen UI icon pack |
 | `agent-browser.ico/png` | The icon |
+| `make-icon.py` | Redraws the icon (needs Python + Pillow) if you want other colours |
+
+## Default look
+
+A new profile starts with a warm, light Chrome theme in terracotta (`#D97757`) on cream, so the agent browser looks different from your own Chrome straight away. Set `$ThemeColor` in `settings.ps1` before running `install.ps1` to pick another colour, or `''` to keep Chrome's default. It only applies to a profile that doesn't exist yet; after that, change it in Chrome under Customize Chrome.
 
 ## Notes
 

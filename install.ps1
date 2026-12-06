@@ -4,6 +4,15 @@ param([switch]$Seelen)
 . "$PSScriptRoot\settings.ps1"
 Add-Type -Path "$PSScriptRoot\AgentTag.cs"
 New-Item -ItemType Directory -Force $ProfileDir | Out-Null
+# Seed a warm light theme for a brand-new profile (Chrome's own "custom colour" theme; change it later in Customize Chrome)
+$pref = "$ProfileDir\Default\Preferences"
+if ($ThemeColor -and -not (Test-Path $pref)) {
+  New-Item -ItemType Directory -Force "$ProfileDir\Default" | Out-Null
+  $argb = [Convert]::ToInt64('FF' + $ThemeColor.TrimStart('#'), 16); if ($argb -gt [int]::MaxValue) { $argb -= 4294967296 }
+  "{`"browser`":{`"theme`":{`"user_color2`":$argb,`"color_variant2`":1,`"color_scheme2`":1,`"follows_system_colors`":false}},`"extensions`":{`"theme`":{`"id`":`"user_color_theme_id`"}}}" |
+    Set-Content $pref -Encoding ascii
+  Write-Host "theme: $ThemeColor (light) seeded"
+}
 $ws = New-Object -ComObject WScript.Shell
 $links = @("$([Environment]::GetFolderPath('Desktop'))\$AppName.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\$AppName.lnk")
 foreach ($l in $links) {
